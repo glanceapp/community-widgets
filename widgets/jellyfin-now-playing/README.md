@@ -15,7 +15,7 @@ Displays currently playing sessions on a jellyfin server, with metadata. Display
           title: Now Playing
           url: ${JELLYFIN_URL}/Sessions
           headers:
-              Authorization: 'MediaBrowser Token="${API_TOKEN}"'
+            Authorization: 'MediaBrowser Token="${API_TOKEN}"'
           template: |
             {{ $sessions := .JSON.Array "" }}
             {{ $found := false }}
