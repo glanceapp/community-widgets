@@ -1395,6 +1395,15 @@
     "time_updated": "2025-09-25T04:55:13.92885143Z"
   },
   {
+    "title": "Tavily Usage",
+    "description": "Display Tavily API credit usage, remaining plan quota, and breakdown by endpoint",
+    "author": "chius-cc",
+    "directory": "tavily-usage",
+    "readme_hash": "586c0790994801be89fc748c368b3a261056dc89",
+    "time_added": "2026-12-07T08:29:05.214611225Z",
+    "time_updated": "2026-12-07T08:29:05.214611341Z"
+  },
+  {
     "title": "Technitium DNS Stats",
     "description": "show stats from Technitium DNS Server",
     "author": "eribbey",

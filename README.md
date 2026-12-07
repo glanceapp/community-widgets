@@ -17,11 +17,11 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 ## Custom API Widgets
 
 ### Newly added
+* [Tavily Usage](widgets/tavily-usage/README.md) - display Tavily API credit usage, remaining plan quota, and breakdown by endpoint (by @chius-cc)
 * [Resend Usage](widgets/resend-usage/README.md) - display Resend daily and monthly email quota usage and delivery metrics (by @chius-cc)
 * [GOG Deals](widgets/gog-deals/README.md) - discounted or free games from GOG.com with thumbnails, regional prices, sorting and genre filter, using the public GOG catalog API (by @mattiasribera)
 * [Steam Deals](widgets/steam-deals/README.md) - steam specials, top sellers, new releases or upcoming games with thumbnails, regional prices, original price and time left on each deal (by @mattiasribera)
 * [Proxmox VE InfluxDB Stats](widgets/proxmox-ve-influxdb-stats/README.md) - hostname, uptime, CPU, RAM, disk and guest counts per Proxmox VE node, pulled from InfluxDB instead of the Proxmox API (by @ddrimus)
-* [Figure Card](widgets/figure-card/README.md) - a simple image widget with optional links, captions, an internal frame, and padding controls (by @undecV)
 
 ### All
 * [AFL Widgets](widgets/afl-widgets/README.md) - statistics about the current Australian Football League (AFL) season using the [Squiggle](https://api.squiggle.com.au) API (by @0099FF)
@@ -179,6 +179,7 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Tailscale Device Status](widgets/tailscale-device-status/README.md) - live IP address, relative last seen timestamp, and key expiry for a specific Tailscale device (by @kirolos-esmat)
 * [Tailscale devices](widgets/tailscale-devices/README.md) - show all devices inside a Tailscale tailnet along with their connection status, owner, update availability and IP (by @not-first)
 * [Tautulli Stats](widgets/tautulli-stats/README.md) - show various home stats from Tautulli such as recently watched, top movies/shows, etc (by @SkyAllinott)
+* [Tavily Usage](widgets/tavily-usage/README.md) - display Tavily API credit usage, remaining plan quota, and breakdown by endpoint (by @chius-cc)
 * [Technitium DNS Stats](widgets/technitium-dns-stats/README.md) - show stats from Technitium DNS Server (by @eribbey)
 * [Termix](widgets/termix/README.md) - show hosts and recent activity from your Termix instance (by @giannf)
 * [Thingport](widgets/thingport/README.md) - library stats, model of the day, recent and popular models, top authors and an activity heatmap from your Thingport 3D model library (by @TautvydasDerzinskas)
