@@ -17,11 +17,11 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 ## Custom API Widgets
 
 ### Newly added
+* [Steam Deals](widgets/steam-deals/README.md) - steam specials, top sellers, new releases or upcoming games with thumbnails, regional prices, original price and time left on each deal (by @mattiasribera)
 * [Proxmox VE InfluxDB Stats](widgets/proxmox-ve-influxdb-stats/README.md) - hostname, uptime, CPU, RAM, disk and guest counts per Proxmox VE node, pulled from InfluxDB instead of the Proxmox API (by @ddrimus)
 * [Figure Card](widgets/figure-card/README.md) - a simple image widget with optional links, captions, an internal frame, and padding controls (by @undecV)
 * [MikroTik](widgets/mikrotik/README.md) - display information about your MikroTik device, such as resources, WAN traffic, temperature, uptime, among other things (by @henriquesebastiao)
 * [Football Team Fixtures](widgets/football-team-fixtures/README.md) - next matches and recent results with crests for any club or national team, using ESPN's public site API (by @darkbringer1)
-* [Filtered GitHub Repos](widgets/filtered-github-repos/README.md) - rising GitHub repositories filtered by language, topic, age and stars, using the GitHub search API (by @darkbringer1)
 
 ### All
 * [AFL Widgets](widgets/afl-widgets/README.md) - statistics about the current Australian Football League (AFL) season using the [Squiggle](https://api.squiggle.com.au) API (by @0099FF)
@@ -93,8 +93,8 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Immich stats](widgets/immich-stats/README.md) - show the number of photos, videos and usage of your Immich server (by @svilenmarkov)
 * [Jellyfin Latest/Next Up](widgets/jellyfin-latest/README.md) - display the newest additions to a Jellyfin library, and next up to watch for a given user (by @Nedra1998)
 * [Jellyfin Now Playing](widgets/jellyfin-now-playing/README.md) - displays songs currently playing on a jellyfin server, with multiple user and device streams (by @fayezh26)
-* [Jellyfin Stats](widgets/jellyfin-stats/README.md) - live active playback streams (dynamic highlight), total movies & series count (by @kirolos-esmat)
 * [Jellyfin Stats](widgets/jellyfin-emby-stats/README.md) - show the number of movies, shows, episodes and songs in your Jellyfin or Emby server (by @lfvelosoh)
+* [Jellyfin Stats](widgets/jellyfin-stats/README.md) - live active playback streams (dynamic highlight), total movies & series count (by @kirolos-esmat)
 * [Karakeep Dashboard](widgets/karakeep-dashboard/README.md) - the widget returns statistics on the number of bookmarks and the number of tags and the most recently added bookmarks (by @razdnut)
 * [Kavita Latest](widgets/kavita-latest/README.md) - show recently updated series and in progress series from your Kavita server (by @Nedra1998)
 * [Komga Recently Added Series](widgets/komga-latest/README.md) - displays recently added comic/manga series to a defined Komga library (by @VictorMitr)
@@ -165,6 +165,7 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Spotify Now Playing](widgets/spotify-now-playing/README.md) - show the currently playing Spotify song (by @needsadjustment)
 * [Spotify Player](widgets/spotify-player/README.md) - show currently playing Spotify song along with the queue and ability to play/pause (by @anant-j)
 * [St. Louis Fed US Mortgage Rates](widgets/st-louis-fed-us-mortgage-rates/README.md) - show mortgage rates from the St. Louis Federal Reserve's FRED API (by @ehaughee)
+* [Steam Deals](widgets/steam-deals/README.md) - steam specials, top sellers, new releases or upcoming games with thumbnails, regional prices, original price and time left on each deal (by @mattiasribera)
 * [Steam Recently Played Games](widgets/steam-recently-played-games/README.md) - show a list of recently played games by a Steam user (by @lunnosmp4)
 * [Steam Top Sellers](widgets/steam-top-sellers/README.md) - show steam global top seller (by @GuiguiBlitz)
 * [Steam User](widgets/steam-user/README.md) - show information about a Steam user (by @lunnosmp4)
