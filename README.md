@@ -17,11 +17,11 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 ## Custom API Widgets
 
 ### Newly added
+* [RackNerd](widgets/racknerd/README.md) - hostname, power state, addresses, OS, and bandwidth, disk, and memory usage for one RackNerd VPS (by @chius-cc)
 * [Football on UK TV Today](widgets/football-on-uk-tv-today/README.md) - today's football kick-off times and UK broadcaster listings (by @nazarini18)
 * [Tavily Usage](widgets/tavily-usage/README.md) - display Tavily API credit usage, remaining plan quota, and breakdown by endpoint (by @chius-cc)
 * [Resend Usage](widgets/resend-usage/README.md) - display Resend daily and monthly email quota usage and delivery metrics (by @chius-cc)
 * [GOG Deals](widgets/gog-deals/README.md) - discounted or free games from GOG.com with thumbnails, regional prices, sorting and genre filter, using the public GOG catalog API (by @mattiasribera)
-* [Steam Deals](widgets/steam-deals/README.md) - steam specials, top sellers, new releases or upcoming games with thumbnails, regional prices, original price and time left on each deal (by @mattiasribera)
 
 ### All
 * [AFL Widgets](widgets/afl-widgets/README.md) - statistics about the current Australian Football League (AFL) season using the [Squiggle](https://api.squiggle.com.au) API (by @0099FF)
@@ -95,8 +95,8 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Immich stats](widgets/immich-stats/README.md) - show the number of photos, videos and usage of your Immich server (by @svilenmarkov)
 * [Jellyfin Latest/Next Up](widgets/jellyfin-latest/README.md) - display the newest additions to a Jellyfin library, and next up to watch for a given user (by @Nedra1998)
 * [Jellyfin Now Playing](widgets/jellyfin-now-playing/README.md) - displays songs currently playing on a jellyfin server, with multiple user and device streams (by @fayezh26)
-* [Jellyfin Stats](widgets/jellyfin-stats/README.md) - live active playback streams (dynamic highlight), total movies & series count (by @kirolos-esmat)
 * [Jellyfin Stats](widgets/jellyfin-emby-stats/README.md) - show the number of movies, shows, episodes and songs in your Jellyfin or Emby server (by @lfvelosoh)
+* [Jellyfin Stats](widgets/jellyfin-stats/README.md) - live active playback streams (dynamic highlight), total movies & series count (by @kirolos-esmat)
 * [Karakeep Dashboard](widgets/karakeep-dashboard/README.md) - the widget returns statistics on the number of bookmarks and the number of tags and the most recently added bookmarks (by @razdnut)
 * [Kavita Latest](widgets/kavita-latest/README.md) - show recently updated series and in progress series from your Kavita server (by @Nedra1998)
 * [Komga Recently Added Series](widgets/komga-latest/README.md) - displays recently added comic/manga series to a defined Komga library (by @VictorMitr)
@@ -149,6 +149,7 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Proxmox VE Nodes](widgets/proxmox-ve-nodes/README.md) - show the Node's CPU, RAM and Disk usage of your Proxmox Virtual Environment servers (by @ralphocdol)
 * [Proxmox VE Stats](widgets/proxmox-ve-stats/README.md) - show the number of nodes, LXCs, VMs and Storage of your Proxmox Virtual Environment server (by @ralphocdol)
 * [Proxmox VE Table Stats](widgets/proxmox-detailed-resources/README.md) - show a table with CPU, RAM and Disk usage of your Proxmox VE server (by @lfvelosoh)
+* [RackNerd](widgets/racknerd/README.md) - hostname, power state, addresses, OS, and bandwidth, disk, and memory usage for one RackNerd VPS (by @chius-cc)
 * [Radarr Stats](widgets/radarr-stats/README.md) - total movie library count, missing movies, and active download queue (by @kirolos-esmat)
 * [Raindrop Bookmarks](widgets/raindrop-latest-links/README.md) - show your latest bookmarks from Raindrop.io (by @herculosh)
 * [Random Bible Verse](widgets/random-bible-verse/README.md) - show a random bible verse (by @pypp)
