@@ -1161,6 +1161,15 @@
     "time_updated": "2025-09-25T04:55:13.928221313Z"
   },
   {
+    "title": "Resend Usage",
+    "description": "Display Resend daily and monthly email quota usage and delivery metrics",
+    "author": "chius-cc",
+    "directory": "resend-usage",
+    "readme_hash": "5da0d2c953044d87b47a0dd5921494fec9bc951a",
+    "time_added": "2026-12-07T07:52:15.934673932Z",
+    "time_updated": "2026-12-07T07:52:15.934674022Z"
+  },
+  {
     "title": "RetroAchievement",
     "description": "displays the current RetroAchievements.org Achievement of the week",
     "author": "milktoastrat",

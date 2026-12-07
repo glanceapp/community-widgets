@@ -17,11 +17,11 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 ## Custom API Widgets
 
 ### Newly added
+* [Resend Usage](widgets/resend-usage/README.md) - display Resend daily and monthly email quota usage and delivery metrics (by @chius-cc)
 * [GOG Deals](widgets/gog-deals/README.md) - discounted or free games from GOG.com with thumbnails, regional prices, sorting and genre filter, using the public GOG catalog API (by @mattiasribera)
 * [Steam Deals](widgets/steam-deals/README.md) - steam specials, top sellers, new releases or upcoming games with thumbnails, regional prices, original price and time left on each deal (by @mattiasribera)
 * [Proxmox VE InfluxDB Stats](widgets/proxmox-ve-influxdb-stats/README.md) - hostname, uptime, CPU, RAM, disk and guest counts per Proxmox VE node, pulled from InfluxDB instead of the Proxmox API (by @ddrimus)
 * [Figure Card](widgets/figure-card/README.md) - a simple image widget with optional links, captions, an internal frame, and padding controls (by @undecV)
-* [MikroTik](widgets/mikrotik/README.md) - display information about your MikroTik device, such as resources, WAN traffic, temperature, uptime, among other things (by @henriquesebastiao)
 
 ### All
 * [AFL Widgets](widgets/afl-widgets/README.md) - statistics about the current Australian Football League (AFL) season using the [Squiggle](https://api.squiggle.com.au) API (by @0099FF)
@@ -153,6 +153,7 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Random Bible Verse](widgets/random-bible-verse/README.md) - show a random bible verse (by @pypp)
 * [Random Pokémon](widgets/random-pokemon/README.md) - a random pokémon and stats from [PokeAPI](https://pokeapi.co/) (by @Shmoopi)
 * [Random fact](widgets/random-fact/README.md) - show a random fact (by @svilenmarkov)
+* [Resend Usage](widgets/resend-usage/README.md) - display Resend daily and monthly email quota usage and delivery metrics (by @chius-cc)
 * [RetroAchievement](widgets/retroachievement-of-the-week/README.md) - displays the current RetroAchievements.org Achievement of the week (by @milktoastrat)
 * [RomM Stats](widgets/romm-stats/README.md) - show the stats of your [RomM](https://github.com/rommapp/romm) instance (by @milktoastrat)
 * [SABnzbd Status](widgets/sabnzbd-stats/README.md) - show SABnzbd status (by @Neo11Neo)
