@@ -441,6 +441,15 @@
     "time_updated": "2025-09-25T04:55:13.926538939Z"
   },
   {
+    "title": "GOG Deals",
+    "description": "Discounted or free games from GOG.com with thumbnails, regional prices, sorting and genre filter, using the public GOG catalog API",
+    "author": "mattiasribera",
+    "directory": "gog-deals",
+    "readme_hash": "22549af318ab50a936cc6235d8598c41b5828cf4",
+    "time_added": "2026-12-07T07:16:24.217823103Z",
+    "time_updated": "2026-12-07T07:16:24.217823183Z"
+  },
+  {
     "title": "Gatus",
     "description": "show uptime statistics and monitoring data from your Gatus instance",
     "author": "Jack-Overflow",

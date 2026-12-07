@@ -17,11 +17,11 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 ## Custom API Widgets
 
 ### Newly added
+* [GOG Deals](widgets/gog-deals/README.md) - discounted or free games from GOG.com with thumbnails, regional prices, sorting and genre filter, using the public GOG catalog API (by @mattiasribera)
 * [Steam Deals](widgets/steam-deals/README.md) - steam specials, top sellers, new releases or upcoming games with thumbnails, regional prices, original price and time left on each deal (by @mattiasribera)
 * [Proxmox VE InfluxDB Stats](widgets/proxmox-ve-influxdb-stats/README.md) - hostname, uptime, CPU, RAM, disk and guest counts per Proxmox VE node, pulled from InfluxDB instead of the Proxmox API (by @ddrimus)
 * [Figure Card](widgets/figure-card/README.md) - a simple image widget with optional links, captions, an internal frame, and padding controls (by @undecV)
 * [MikroTik](widgets/mikrotik/README.md) - display information about your MikroTik device, such as resources, WAN traffic, temperature, uptime, among other things (by @henriquesebastiao)
-* [Football Team Fixtures](widgets/football-team-fixtures/README.md) - next matches and recent results with crests for any club or national team, using ESPN's public site API (by @darkbringer1)
 
 ### All
 * [AFL Widgets](widgets/afl-widgets/README.md) - statistics about the current Australian Football League (AFL) season using the [Squiggle](https://api.squiggle.com.au) API (by @0099FF)
@@ -73,6 +73,7 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Formula 1 Widgets](widgets/formula1-widgets/README.md) - show different stats from the current Formula 1 season from [F1 API](https://f1api.dev) (by @abaza738)
 * [FreshRSS Unread](widgets/freshrss-unread/README.md) - show the unread count and the latest unread articles from FreshRSS (by @Hellraiser28)
 * [Frigate stats](widgets/frigate-stats/README.md) - show alerts and detections from the last 24 hours from your Frigate service [Frigate](https://frigate.video/) (by @Pimer0)
+* [GOG Deals](widgets/gog-deals/README.md) - discounted or free games from GOG.com with thumbnails, regional prices, sorting and genre filter, using the public GOG catalog API (by @mattiasribera)
 * [Gatus](widgets/gatus/README.md) - show uptime statistics and monitoring data from your Gatus instance (by @Jack-Overflow)
 * [Gatus Monitor](widgets/gatus-monitor/README.md) - site monitor widget using Gatus for backend data (by @Nedra1998)
 * [Ghostfolio stats](widgets/ghostfolio-stats/README.md) - show the status of your investments with today's results, YTD and totals (by @ziritione85)
