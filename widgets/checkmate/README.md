@@ -1,6 +1,6 @@
 # Checkmate widget
 
-This widget allows you to show your Checkmate sensors on your dashboard.
+This widget allows you to show your [Checkmate](https://checkmate.so) sensors on your dashboard.
 
 ![Checkmate widget preview](./screenshot.png)
 
