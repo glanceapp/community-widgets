@@ -640,21 +640,21 @@
   },
   {
     "title": "Jellyfin Stats",
-    "description": "show the number of movies, shows, episodes and songs in your Jellyfin or Emby server",
-    "author": "lfvelosoh",
-    "directory": "jellyfin-emby-stats",
-    "readme_hash": "2335546183f1e0c15adb544a0ea87ce219032a94",
-    "time_added": "2025-06-12T15:48:37.4897Z",
-    "time_updated": "2025-09-25T04:55:13.926861351Z"
-  },
-  {
-    "title": "Jellyfin Stats",
     "description": "Live active playback streams (dynamic highlight), total movies \u0026 series count",
     "author": "kirolos-esmat",
     "directory": "jellyfin-stats",
     "readme_hash": "99c7033f3c5499c285e80cda4c8c65cff5dae4a4",
     "time_added": "2026-08-31T20:57:33.727912826Z",
     "time_updated": "2026-08-31T20:57:33.727912896Z"
+  },
+  {
+    "title": "Jellyfin Stats",
+    "description": "show the number of movies, shows, episodes and songs in your Jellyfin or Emby server",
+    "author": "lfvelosoh",
+    "directory": "jellyfin-emby-stats",
+    "readme_hash": "2335546183f1e0c15adb544a0ea87ce219032a94",
+    "time_added": "2025-06-12T15:48:37.4897Z",
+    "time_updated": "2025-09-25T04:55:13.926861351Z"
   },
   {
     "title": "Karakeep Dashboard",
@@ -796,18 +796,18 @@
     "description": "collection of widgets to show what had been played on your Media Server like Plex/Jellyfin",
     "author": "titembaataar",
     "directory": "media-server-history",
-    "readme_hash": "4dd7482f7c2f3bdbbd07c5b4ee2c93e46de7286a",
+    "readme_hash": "8820fd3f2b83c69c20cb79a2a8d08b4ecba8fc17",
     "time_added": "2025-04-12T02:20:49.4475Z",
-    "time_updated": "2025-09-25T04:55:13.927214041Z"
+    "time_updated": "2026-12-08T17:41:01.0714143Z"
   },
   {
     "title": "Media Server Playing",
     "description": "collection of widgets to show what's being played on your Media Server like Plex/Jellyfin",
     "author": "titembaataar",
     "directory": "media-server-playing",
-    "readme_hash": "8c1ea3339ea9d8a41448468ed71a6c4091b29376",
+    "readme_hash": "1d7a52b9052f6dd29763592106c25a560c89584a",
     "time_added": "2025-04-12T02:20:05.1668Z",
-    "time_updated": "2025-09-25T04:55:13.927276106Z"
+    "time_updated": "2026-12-08T17:41:01.071484415Z"
   },
   {
     "title": "MediaTracker Upcoming Media",
