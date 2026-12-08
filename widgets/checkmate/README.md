@@ -2,7 +2,7 @@
 
 This widget allows you to show your [Checkmate](https://checkmate.so) sensors on your dashboard.
 
-![Checkmate widget preview](./screenshot.png)
+![Checkmate widget preview](./preview.png)
 
 ### Required environment variable:
 - `CHECKMATE_URL` = Your Checkmate server URL (without trailing /)
