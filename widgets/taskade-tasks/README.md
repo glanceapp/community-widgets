@@ -15,20 +15,28 @@
     {{ if ne .Response.StatusCode 200 }}
       <p class="color-negative">Could not load tasks: {{ .Response.Status }}</p>
     {{ else }}
-      {{ $root := .JSON.String "items.0.id" }}
+      {{/* $chain holds the ids from the project root to the current row, each after a ">" */}}
+      {{ $chain := printf ">%s" (.JSON.String "items.0.id") }}
       {{ $open := 0 }}
       <ul class="list list-gap-10 collapsible-container" data-collapse-after="7">
         {{ range .JSON.Array "items" }}
-          {{ if and (.Exists "parentId") (not (.Bool "completed")) (ne (trimSpace (.String "text")) "") }}
-            {{ $open = add $open 1 }}
-            <li class="flex items-center gap-10"{{ if ne (.String "parentId") $root }} style="padding-left: 2rem;"{{ end }}>
-              <span class="color-subdue shrink-0" style="width: 1.4rem; height: 1.4rem; border: 2px solid currentColor; border-radius: 50%;"></span>
-              <a class="color-highlight" href="https://www.taskade.com/d/${TASKADE_PROJECT_ID}" target="_blank" rel="noreferrer">{{ .String "text" }}</a>
-            </li>
+          {{ if .Exists "parentId" }}
+            {{ $parent := replaceMatches (printf "^(.*>%s).*$" (.String "parentId")) "$1" $chain }}
+            {{ $chain = printf "%s>%s" $parent (.String "id") }}
+            {{ if and (not (.Bool "completed")) (ne (trimSpace (.String "text")) "") }}
+              {{ $open = add $open 1 }}
+              {{ $depth := sub (len (replaceMatches "[^>]" "" $chain)) 2 }}
+              <li class="flex items-center gap-10" style="padding-left: {{ mul $depth 2 }}rem;">
+                <span class="color-subdue shrink-0" style="width: 1.4rem; height: 1.4rem; border: 2px solid currentColor; border-radius: 50%;"></span>
+                <a class="color-highlight" href="https://www.taskade.com/d/${TASKADE_PROJECT_ID}" target="_blank" rel="noreferrer">{{ .String "text" }}</a>
+              </li>
+            {{ end }}
           {{ end }}
         {{ end }}
       </ul>
-      {{ if eq $open 0 }}
+      {{ if .JSON.Bool "hasMore" }}
+        <p class="color-subdue size-h6 margin-top-10">Open tasks from the first 1000 rows</p>
+      {{ else if eq $open 0 }}
         <p class="color-subdue">No open tasks</p>
       {{ end }}
     {{ end }}
@@ -43,7 +51,7 @@
 
 - Lists the open tasks of one Taskade project
 - Hides completed tasks, blank rows and the project title
-- Indents subtasks under their parent task
+- Indents subtasks by their depth in the project tree
 - Click a task or the widget title to open the project in Taskade
 - Collapsible list (shows the first 7 tasks, click to expand)
 
@@ -61,5 +69,5 @@
 ## Notes
 
 - The widget refreshes every 5 minutes. The Taskade API allows 40 requests per 60 seconds for each IP address, so keep `cache` at 1m or more
-- The widget makes one request to the Taskade REST API v1 (`GET /api/v1/projects/{projectId}/tasks`) and reads the first 1000 rows of the project. See the [API documentation](https://www.taskade.com/api/documentation/v1)
+- The widget makes one request to the Taskade REST API v1 (`GET /api/v1/projects/{projectId}/tasks`) and reads the first 1000 rows of the project. If the project has more rows, the widget says so. See the [API documentation](https://www.taskade.com/api/documentation/v1)
 - The request runs on the Glance server, so the token is not sent to the browser
