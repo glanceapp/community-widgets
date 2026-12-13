@@ -855,6 +855,15 @@
     "time_updated": "2025-12-05T12:42:34.63815625Z"
   },
   {
+    "title": "Minecraft server status (MCAPI.TR)",
+    "description": "Java and Bedrock server status with players, latency, MOTD, version, icon and 24h/7d/30d player history, plus a multi-server list. No API key needed.",
+    "author": "Rynix01",
+    "directory": "mcapi-minecraft-status",
+    "readme_hash": "8147526379f42765df0f937f2eefbaa0862ea830",
+    "time_added": "2026-12-13T15:20:37.637254936Z",
+    "time_updated": "2026-12-13T15:20:37.637255016Z"
+  },
+  {
     "title": "Mullvad VPN status",
     "description": "show VPN connection status, IP, and location",
     "author": "DelMonteAJ",

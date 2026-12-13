@@ -17,11 +17,11 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 ## Custom API Widgets
 
 ### Newly added
+* [Minecraft server status (MCAPI.TR)](widgets/mcapi-minecraft-status/README.md) - java and Bedrock server status with players, latency, MOTD, version, icon and 24h/7d/30d player history, plus a multi-server list. No API key needed (by @Rynix01)
 * [AssetFeed mentions](widgets/assetfeed-mentions/README.md) - show how often people talked about a coin or a stock yesterday, compared to a normal day (by @assetfeed)
 * [battle.training bot](widgets/battle-training-bot-tracker/README.md) - ladder rank, rating, recent form and last sets of one battle.training bot (by @dongjunlei66-cmyk)
 * [RackNerd](widgets/racknerd/README.md) - hostname, power state, addresses, OS, and bandwidth, disk, and memory usage for one RackNerd VPS (by @chius-cc)
 * [Football on UK TV Today](widgets/football-on-uk-tv-today/README.md) - today's football kick-off times and UK broadcaster listings (by @nazarini18)
-* [Tavily Usage](widgets/tavily-usage/README.md) - display Tavily API credit usage, remaining plan quota, and breakdown by endpoint (by @chius-cc)
 
 ### All
 * [AFL Widgets](widgets/afl-widgets/README.md) - statistics about the current Australian Football League (AFL) season using the [Squiggle](https://api.squiggle.com.au) API (by @0099FF)
@@ -119,6 +119,7 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Memos Latest](widgets/memos-latest/README.md) - show the latest memos from Memos, with pinned memos marked (by @Hellraiser28)
 * [MikroTik](widgets/mikrotik/README.md) - display information about your MikroTik device, such as resources, WAN traffic, temperature, uptime, among other things (by @henriquesebastiao)
 * [Minecraft server](widgets/minecraft-server/README.md) - show the online status, icon, version and player count of a Minecraft server (by @not-first)
+* [Minecraft server status (MCAPI.TR)](widgets/mcapi-minecraft-status/README.md) - java and Bedrock server status with players, latency, MOTD, version, icon and 24h/7d/30d player history, plus a multi-server list. No API key needed (by @Rynix01)
 * [Mullvad VPN status](widgets/mullvad-vpn-status/README.md) - show VPN connection status, IP, and location (by @DelMonteAJ)
 * [MyanimeList Profile](widgets/myanimelist-profile/README.md) - show your profile (by @WaYy)
 * [MyanimeList Widgets](widgets/myanimelist-widgets/README.md) - show seasonal anime (more Widgets coming soon) (by @Zephyr73)
