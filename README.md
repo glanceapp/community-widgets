@@ -17,11 +17,11 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 ## Custom API Widgets
 
 ### Newly added
+* [AssetFeed mentions](widgets/assetfeed-mentions/README.md) - show how often people talked about a coin or a stock yesterday, compared to a normal day (by @assetfeed)
 * [battle.training bot](widgets/battle-training-bot-tracker/README.md) - ladder rank, rating, recent form and last sets of one battle.training bot (by @dongjunlei66-cmyk)
 * [RackNerd](widgets/racknerd/README.md) - hostname, power state, addresses, OS, and bandwidth, disk, and memory usage for one RackNerd VPS (by @chius-cc)
 * [Football on UK TV Today](widgets/football-on-uk-tv-today/README.md) - today's football kick-off times and UK broadcaster listings (by @nazarini18)
 * [Tavily Usage](widgets/tavily-usage/README.md) - display Tavily API credit usage, remaining plan quota, and breakdown by endpoint (by @chius-cc)
-* [Resend Usage](widgets/resend-usage/README.md) - display Resend daily and monthly email quota usage and delivery metrics (by @chius-cc)
 
 ### All
 * [AFL Widgets](widgets/afl-widgets/README.md) - statistics about the current Australian Football League (AFL) season using the [Squiggle](https://api.squiggle.com.au) API (by @0099FF)
@@ -30,6 +30,7 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Algal Bloom Update](widgets/algal-bloom-update/README.md) - displays the South Australian beach conditions based on api from Beachsafe (by @stonkage)
 * [Animals Display](widgets/animals-display/README.md) - display random images of animals such as cats or dogs (by @panonim)
 * [Arr Releases](widgets/arr-releases/README.md) - show upcoming, recently downloaded, or missing items from Sonarr, Radarr, or Lidarr (by @erkston)
+* [AssetFeed mentions](widgets/assetfeed-mentions/README.md) - show how often people talked about a coin or a stock yesterday, compared to a normal day (by @assetfeed)
 * [Astronomy Picture of the Day](widgets/astronomy-picture-of-the-day/README.md) - shows Astronomy Picture of the Day from NASA (by @Saisamarth21)
 * [AudioBookshelf Personalized Shelfs](widgets/audiobookshelf-personalized/README.md) - shows the personalized shelfs from the Audiobookshelf dashboard (by @Nedra1998)
 * [Audiobookshelf stats](widgets/audiobookshelf/README.md) - show the number of books and podcasts in your Audiobookshelf server, along with their total duration (by @ferdyverse)
@@ -95,8 +96,8 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Immich stats](widgets/immich-stats/README.md) - show the number of photos, videos and usage of your Immich server (by @svilenmarkov)
 * [Jellyfin Latest/Next Up](widgets/jellyfin-latest/README.md) - display the newest additions to a Jellyfin library, and next up to watch for a given user (by @Nedra1998)
 * [Jellyfin Now Playing](widgets/jellyfin-now-playing/README.md) - displays songs currently playing on a jellyfin server, with multiple user and device streams (by @fayezh26)
-* [Jellyfin Stats](widgets/jellyfin-emby-stats/README.md) - show the number of movies, shows, episodes and songs in your Jellyfin or Emby server (by @lfvelosoh)
 * [Jellyfin Stats](widgets/jellyfin-stats/README.md) - live active playback streams (dynamic highlight), total movies & series count (by @kirolos-esmat)
+* [Jellyfin Stats](widgets/jellyfin-emby-stats/README.md) - show the number of movies, shows, episodes and songs in your Jellyfin or Emby server (by @lfvelosoh)
 * [Karakeep Dashboard](widgets/karakeep-dashboard/README.md) - the widget returns statistics on the number of bookmarks and the number of tags and the most recently added bookmarks (by @razdnut)
 * [Kavita Latest](widgets/kavita-latest/README.md) - show recently updated series and in progress series from your Kavita server (by @Nedra1998)
 * [Komga Recently Added Series](widgets/komga-latest/README.md) - displays recently added comic/manga series to a defined Komga library (by @VictorMitr)

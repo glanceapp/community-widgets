@@ -54,6 +54,15 @@
     "time_updated": "2025-10-17T15:22:33.566996216Z"
   },
   {
+    "title": "AssetFeed mentions",
+    "description": "show how often people talked about a coin or a stock yesterday, compared to a normal day",
+    "author": "assetfeed",
+    "directory": "assetfeed-mentions",
+    "readme_hash": "7533c498b61bfb2b74b6efcda27802925793eb99",
+    "time_added": "2026-12-13T15:08:05.095844355Z",
+    "time_updated": "2026-12-13T15:08:05.095844451Z"
+  },
+  {
     "title": "Astronomy Picture of the Day",
     "description": "Shows Astronomy Picture of the Day from NASA.",
     "author": "Saisamarth21",
@@ -640,21 +649,21 @@
   },
   {
     "title": "Jellyfin Stats",
-    "description": "show the number of movies, shows, episodes and songs in your Jellyfin or Emby server",
-    "author": "lfvelosoh",
-    "directory": "jellyfin-emby-stats",
-    "readme_hash": "2335546183f1e0c15adb544a0ea87ce219032a94",
-    "time_added": "2025-06-12T15:48:37.4897Z",
-    "time_updated": "2025-09-25T04:55:13.926861351Z"
-  },
-  {
-    "title": "Jellyfin Stats",
     "description": "Live active playback streams (dynamic highlight), total movies \u0026 series count",
     "author": "kirolos-esmat",
     "directory": "jellyfin-stats",
     "readme_hash": "99c7033f3c5499c285e80cda4c8c65cff5dae4a4",
     "time_added": "2026-08-31T20:57:33.727912826Z",
     "time_updated": "2026-08-31T20:57:33.727912896Z"
+  },
+  {
+    "title": "Jellyfin Stats",
+    "description": "show the number of movies, shows, episodes and songs in your Jellyfin or Emby server",
+    "author": "lfvelosoh",
+    "directory": "jellyfin-emby-stats",
+    "readme_hash": "2335546183f1e0c15adb544a0ea87ce219032a94",
+    "time_added": "2025-06-12T15:48:37.4897Z",
+    "time_updated": "2025-09-25T04:55:13.926861351Z"
   },
   {
     "title": "Karakeep Dashboard",
