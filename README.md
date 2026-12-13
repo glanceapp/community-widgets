@@ -17,11 +17,11 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 ## Custom API Widgets
 
 ### Newly added
+* [Battle.training Armor Standings](widgets/battle-training-standings/README.md) - follow ranked bots, leaderboard scores and set records on the Armor ladder (by @Ocennami)
 * [Taskade Tasks](widgets/taskade-tasks/README.md) - display the open tasks of a Taskade project, with subtasks indented under their parent (by @johnxie)
 * [Minecraft server status (MCAPI.TR)](widgets/mcapi-minecraft-status/README.md) - java and Bedrock server status with players, latency, MOTD, version, icon and 24h/7d/30d player history, plus a multi-server list. No API key needed (by @Rynix01)
 * [AssetFeed mentions](widgets/assetfeed-mentions/README.md) - show how often people talked about a coin or a stock yesterday, compared to a normal day (by @assetfeed)
 * [battle.training bot](widgets/battle-training-bot-tracker/README.md) - ladder rank, rating, recent form and last sets of one battle.training bot (by @dongjunlei66-cmyk)
-* [RackNerd](widgets/racknerd/README.md) - hostname, power state, addresses, OS, and bandwidth, disk, and memory usage for one RackNerd VPS (by @chius-cc)
 
 ### All
 * [AFL Widgets](widgets/afl-widgets/README.md) - statistics about the current Australian Football League (AFL) season using the [Squiggle](https://api.squiggle.com.au) API (by @0099FF)
@@ -36,6 +36,7 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Audiobookshelf stats](widgets/audiobookshelf/README.md) - show the number of books and podcasts in your Audiobookshelf server, along with their total duration (by @ferdyverse)
 * [AzireVPN Connection Status](widgets/azirevpn-connection-status/README.md) - display you'r connection status to AzireVPN (by @mattiasghodsian)
 * [Backrest Job Status](widgets/backrest-job-status/README.md) - show status of Backrest jobs including of the  Date, Snapshot ID, Size processed, Status, Error details (via tooltip) (by @stonkage)
+* [Battle.training Armor Standings](widgets/battle-training-standings/README.md) - follow ranked bots, leaderboard scores and set records on the Armor ladder (by @Ocennami)
 * [Beszel Metrics](widgets/beszel-metrics/README.md) - simple widget to show system metrics from Beszel (by @panonim)
 * [Beszel Server Stats](widgets/beszel-server-stats/README.md) - server Stats widget matching the builtin widget but using data from Beszel (by @Nedra1998)
 * [Bigger Bookmarks](widgets/bigger-bookmarks/README.md) - a Monitor-style bookmark launcher with optional icons, descriptions, and link arrows, without health checking or service monitoring (by @undecV)
@@ -96,8 +97,8 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Immich stats](widgets/immich-stats/README.md) - show the number of photos, videos and usage of your Immich server (by @svilenmarkov)
 * [Jellyfin Latest/Next Up](widgets/jellyfin-latest/README.md) - display the newest additions to a Jellyfin library, and next up to watch for a given user (by @Nedra1998)
 * [Jellyfin Now Playing](widgets/jellyfin-now-playing/README.md) - displays songs currently playing on a jellyfin server, with multiple user and device streams (by @fayezh26)
-* [Jellyfin Stats](widgets/jellyfin-emby-stats/README.md) - show the number of movies, shows, episodes and songs in your Jellyfin or Emby server (by @lfvelosoh)
 * [Jellyfin Stats](widgets/jellyfin-stats/README.md) - live active playback streams (dynamic highlight), total movies & series count (by @kirolos-esmat)
+* [Jellyfin Stats](widgets/jellyfin-emby-stats/README.md) - show the number of movies, shows, episodes and songs in your Jellyfin or Emby server (by @lfvelosoh)
 * [Karakeep Dashboard](widgets/karakeep-dashboard/README.md) - the widget returns statistics on the number of bookmarks and the number of tags and the most recently added bookmarks (by @razdnut)
 * [Kavita Latest](widgets/kavita-latest/README.md) - show recently updated series and in progress series from your Kavita server (by @Nedra1998)
 * [Komga Recently Added Series](widgets/komga-latest/README.md) - displays recently added comic/manga series to a defined Komga library (by @VictorMitr)
