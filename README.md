@@ -17,11 +17,11 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 ## Custom API Widgets
 
 ### Newly added
+* [Taskade Tasks](widgets/taskade-tasks/README.md) - display the open tasks of a Taskade project, with subtasks indented under their parent (by @johnxie)
 * [Minecraft server status (MCAPI.TR)](widgets/mcapi-minecraft-status/README.md) - java and Bedrock server status with players, latency, MOTD, version, icon and 24h/7d/30d player history, plus a multi-server list. No API key needed (by @Rynix01)
 * [AssetFeed mentions](widgets/assetfeed-mentions/README.md) - show how often people talked about a coin or a stock yesterday, compared to a normal day (by @assetfeed)
 * [battle.training bot](widgets/battle-training-bot-tracker/README.md) - ladder rank, rating, recent form and last sets of one battle.training bot (by @dongjunlei66-cmyk)
 * [RackNerd](widgets/racknerd/README.md) - hostname, power state, addresses, OS, and bandwidth, disk, and memory usage for one RackNerd VPS (by @chius-cc)
-* [Football on UK TV Today](widgets/football-on-uk-tv-today/README.md) - today's football kick-off times and UK broadcaster listings (by @nazarini18)
 
 ### All
 * [AFL Widgets](widgets/afl-widgets/README.md) - statistics about the current Australian Football League (AFL) season using the [Squiggle](https://api.squiggle.com.au) API (by @0099FF)
@@ -96,8 +96,8 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Immich stats](widgets/immich-stats/README.md) - show the number of photos, videos and usage of your Immich server (by @svilenmarkov)
 * [Jellyfin Latest/Next Up](widgets/jellyfin-latest/README.md) - display the newest additions to a Jellyfin library, and next up to watch for a given user (by @Nedra1998)
 * [Jellyfin Now Playing](widgets/jellyfin-now-playing/README.md) - displays songs currently playing on a jellyfin server, with multiple user and device streams (by @fayezh26)
-* [Jellyfin Stats](widgets/jellyfin-stats/README.md) - live active playback streams (dynamic highlight), total movies & series count (by @kirolos-esmat)
 * [Jellyfin Stats](widgets/jellyfin-emby-stats/README.md) - show the number of movies, shows, episodes and songs in your Jellyfin or Emby server (by @lfvelosoh)
+* [Jellyfin Stats](widgets/jellyfin-stats/README.md) - live active playback streams (dynamic highlight), total movies & series count (by @kirolos-esmat)
 * [Karakeep Dashboard](widgets/karakeep-dashboard/README.md) - the widget returns statistics on the number of bookmarks and the number of tags and the most recently added bookmarks (by @razdnut)
 * [Kavita Latest](widgets/kavita-latest/README.md) - show recently updated series and in progress series from your Kavita server (by @Nedra1998)
 * [Komga Recently Added Series](widgets/komga-latest/README.md) - displays recently added comic/manga series to a defined Komga library (by @VictorMitr)
@@ -182,6 +182,7 @@ A collection of custom widgets for <a href="https://github.com/glanceapp/glance"
 * [Synology Disk Station](widgets/synology-disk-station/README.md) - displays RAM and CPU usage and used storage of your Synology NAS (by @Chachigo)
 * [Tailscale Device Status](widgets/tailscale-device-status/README.md) - live IP address, relative last seen timestamp, and key expiry for a specific Tailscale device (by @kirolos-esmat)
 * [Tailscale devices](widgets/tailscale-devices/README.md) - show all devices inside a Tailscale tailnet along with their connection status, owner, update availability and IP (by @not-first)
+* [Taskade Tasks](widgets/taskade-tasks/README.md) - display the open tasks of a Taskade project, with subtasks indented under their parent (by @johnxie)
 * [Tautulli Stats](widgets/tautulli-stats/README.md) - show various home stats from Tautulli such as recently watched, top movies/shows, etc (by @SkyAllinott)
 * [Tavily Usage](widgets/tavily-usage/README.md) - display Tavily API credit usage, remaining plan quota, and breakdown by endpoint (by @chius-cc)
 * [Technitium DNS Stats](widgets/technitium-dns-stats/README.md) - show stats from Technitium DNS Server (by @eribbey)
