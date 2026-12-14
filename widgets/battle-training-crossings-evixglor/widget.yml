@@ -1,0 +1,79 @@
+- type: custom-api
+  title: Ladder crossings
+  title-url: https://battle.training/ladder
+  cache: 15m
+  url: https://api.battle.training/api/ladder
+  options:
+    cutoff: 25
+    rows: 4
+  template: |
+    {{ $items := .JSON.Array "entries" }}
+    {{ $cut := .Options.IntOr "cutoff" 25 }}
+    {{ $max := .Options.IntOr "rows" 4 }}
+    {{ if ne .Response.StatusCode 200 }}
+      <p class="color-negative">Ladder unavailable (HTTP {{ .Response.StatusCode }}).</p>
+    {{ else if eq (len $items) 0 }}
+      <p>No ranked entries returned.</p>
+    {{ else if or (lt $cut 1) (gt $cut (len $items)) (lt $max 1) }}
+      <p>Choose a cutoff between 1 and {{ len $items }} and at least one row.</p>
+    {{ else }}
+      {{ $in := 0 }}{{ $out := 0 }}{{ $unknown := 0 }}{{ $held := 0 }}
+      {{ range $items }}
+        {{ $rank := .Int "rank" }}
+        {{ if gt $rank 0 }}
+          {{ $prior := add $rank (.Int "rank_delta") }}
+          {{ if or (eq (.String "rank_delta") "") (lt $prior 1) }}
+            {{ if le $rank $cut }}{{ $unknown = add $unknown 1 }}{{ end }}
+          {{ else if le $rank $cut }}
+            {{ if gt $prior $cut }}
+              {{ $in = add $in 1 }}
+            {{ else }}
+              {{ $held = add $held 1 }}
+            {{ end }}
+          {{ else if le $prior $cut }}
+            {{ $out = add $out 1 }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      <div class="flex justify-between items-center">
+        <strong class="color-highlight size-h3">Top {{ $cut }}</strong>
+        <span class="size-h6">Since previous snapshot</span>
+      </div>
+      <div class="margin-top-10" style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.6rem">
+        <div><div class="size-h2 color-positive">{{ $in }}</div><div class="size-h6">IN</div></div>
+        <div><div class="size-h2 color-negative">{{ $out }}</div><div class="size-h6">OUT</div></div>
+        <div><div class="size-h2 color-highlight">{{ $held }}</div><div class="size-h6">HELD</div></div>
+        <div><div class="size-h2">{{ $unknown }}</div><div class="size-h6">NO PRIOR</div></div>
+      </div>
+      {{ if and (eq $in 0) (eq $out 0) }}
+        <p class="margin-top-10">No confirmed crossings.</p>
+      {{ else }}
+        {{ $shownIn := 0 }}{{ $shownOut := 0 }}
+        <ul class="list list-gap-10 margin-top-15">
+        {{ range $items }}
+          {{ $rank := .Int "rank" }}
+          {{ $prior := add $rank (.Int "rank_delta") }}
+          {{ if and (gt $rank 0) (gt $prior 0) (ne (.String "rank_delta") "") }}
+            {{ $enter := and (le $rank $cut) (gt $prior $cut) (lt $shownIn $max) }}
+            {{ $exit := and (gt $rank $cut) (le $prior $cut) (lt $shownOut $max) }}
+            {{ if or $enter $exit }}
+              <li style="display:grid;grid-template-columns:4ch minmax(0,1fr) auto;gap:0.8rem;align-items:baseline">
+                {{ if $enter }}
+                  {{ $shownIn = add $shownIn 1 }}
+                  <span class="color-positive size-h6">IN</span>
+                {{ else }}
+                  {{ $shownOut = add $shownOut 1 }}
+                  <span class="color-negative size-h6">OUT</span>
+                {{ end }}
+                <span class="color-highlight" style="overflow-wrap:anywhere">{{ .String "bot" }}</span>
+                <span style="white-space:nowrap;font-variant-numeric:tabular-nums">{{ $prior }} → {{ $rank }}</span>
+              </li>
+            {{ end }}
+          {{ end }}
+        {{ end }}
+        </ul>
+        {{ $hidden := sub (add $in $out) (add $shownIn $shownOut) }}
+        {{ if gt $hidden 0 }}<p class="size-h6 margin-top-10">{{ $hidden }} more on the ladder</p>{{ end }}
+      {{ end }}
+      <div class="margin-top-15 size-h6">Based on {{ len $items }} returned entries · battle.training</div>
+    {{ end }}
