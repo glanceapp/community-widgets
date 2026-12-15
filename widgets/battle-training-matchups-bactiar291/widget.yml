@@ -1,0 +1,67 @@
+- type: custom-api
+  title: Battle.training matchups
+  title-url: https://battle.training/bots/${BATTLE_TRAINING_BOT}
+  url: https://api.battle.training/api/bots/${BATTLE_TRAINING_BOT}/opponents
+  cache: 15m
+  options:
+    min-sets: 3
+    limit: 5
+    trailing-only: false
+  template: |
+    {{ $minimum := .Options.IntOr "min-sets" 3 }}
+    {{ $limit := .Options.IntOr "limit" 5 }}
+    {{ $trailing := .Options.BoolOr "trailing-only" false }}
+    {{ if or (lt $minimum 1) (lt $limit 1) (gt $limit 20) }}
+      <p class="color-negative">Use a positive minimum and a limit of 1 to 20.</p>
+    {{ else if eq .Response.StatusCode 404 }}
+      <p class="color-negative">Bot not found. Check BATTLE_TRAINING_BOT.</p>
+    {{ else if ne .Response.StatusCode 200 }}
+      <p class="color-negative">Matchups unavailable (HTTP {{ .Response.StatusCode }}).</p>
+    {{ else if or (not (.JSON.String "bot")) (not (.JSON.Exists "opponents")) }}
+      <p class="color-negative">Missing matchup data.</p>
+    {{ else }}
+      <div class="flex justify-between items-center gap-10">
+        <strong class="color-highlight" style="overflow-wrap:anywhere">{{ .JSON.String "bot" }}</strong>
+        <span class="color-subdue size-h6" style="overflow-wrap:anywhere">{{ .JSON.String "version" }}</span>
+      </div>
+      <div class="flex justify-between color-subdue size-h6 margin-top-5">
+        <span>{{ if $trailing }}Trailing · {{ end }}{{ $minimum }}+ sets</span>
+        <span>Win · Draw · Loss</span>
+      </div>
+      {{ $shown := 0 }}
+      {{ $eligible := 0 }}
+      <ul class="list list-gap-10 list-with-separator margin-top-10">
+        {{ range sortByInt "games" "desc" (.JSON.Array "opponents") }}
+          {{ $wins := .Int "wins" }}
+          {{ $draws := .Int "draws" }}
+          {{ $losses := .Int "losses" }}
+          {{ $sets := .Int "games" }}
+          {{ $name := .String "bot" }}
+          {{ $valid := and (ge $wins 0) (ge $draws 0) (ge $losses 0) (eq $sets (add $wins (add $draws $losses))) }}
+          {{ if and $name $valid (ge $sets $minimum) (or (not $trailing) (lt $wins $losses)) }}
+            {{ $eligible = add $eligible 1 }}
+            {{ if lt $shown $limit }}
+              {{ $shown = add $shown 1 }}
+              <li>
+                <div class="flex justify-between items-center gap-10">
+                  <a class="color-highlight" style="overflow-wrap:anywhere" href="https://battle.training/bots/{{ $name | urlquery }}">{{ $name }}</a>
+                  <span style="white-space:nowrap;font-variant-numeric:tabular-nums">
+                    <span class="color-positive">{{ $wins }}</span> · {{ $draws }} · <span class="color-negative">{{ $losses }}</span>
+                  </span>
+                </div>
+                <div class="flex margin-top-5" aria-hidden="true" style="height:0.5rem;border-radius:1rem;overflow:hidden">
+                  <span class="color-positive" style="background:currentColor;flex:{{ $wins }}"></span>
+                  <span class="color-subdue" style="background:currentColor;flex:{{ $draws }}"></span>
+                  <span class="color-negative" style="background:currentColor;flex:{{ $losses }}"></span>
+                </div>
+              </li>
+            {{ end }}
+          {{ end }}
+        {{ end }}
+      </ul>
+      {{ if eq $eligible 0 }}
+        <p class="color-subdue">No opponents match these filters.</p>
+      {{ else }}
+        <p class="color-subdue size-h6 margin-top-10">Showing {{ $shown }} of {{ $eligible }} opponents by sets played</p>
+      {{ end }}
+    {{ end }}
