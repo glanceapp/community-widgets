@@ -1,8 +1,10 @@
 ![](preview.png)
 
-A widget that shows how much people talked about one coin or one stock yesterday, and whether that was more than usual. You get yesterday's mentions, how many times the usual that is, the latest mood score (0 is very bearish, 100 is very bullish), and a small chart of the last two weeks. When yesterday was at least double a normal day, the number turns to the primary color.
+This widget is for keeping an eye on how much people talked about one coin or one stock on the last finished day, and if that was more than they usually do. It shows the mentions for that day, how many times the usual that is, the newest mood score (0 is very bearish, 100 is very bullish) and a little chart of two weeks. If the day had at least twice the normal talk, the number gets your primary color.
 
 The data is daily, so there is no point in refreshing more than a few times a day. It comes from the [AssetFeed](https://assetfeed.com) API, which needs a key. How to get one: https://assetfeed.com/market-data/api
+
+You need a key that can read 30 days back, because the widget asks for days=30. With less than that you just get the error message from the API on the card. Sometimes the data is late. Then the newest day isn't yesterday, and you'll see its date there instead of YESTERDAY. Today is never counted, since it isn't over yet.
 
 ```yaml
 - type: custom-api
@@ -21,16 +23,34 @@ The data is daily, so there is no point in refreshing more than a few times a da
   template: |
     {{ $series := .JSON.Array "data.series" }}
     {{ $n := len $series }}
-    {{ if lt $n 6 }}
+    {{ $error := .JSON.String "error.message" }}
+    {{ $today := now.UTC.Format "2006-01-02" }}
+    {{ $yesterdayDate := (now.UTC.AddDate 0 0 -1).Format "2006-01-02" }}
+    {{ $done := $n }}
+    {{ $newest := "" }}
+    {{ if gt $n 0 }}
+      {{ $newest = (index $series (sub $n 1)).String "date" }}
+      {{ if ge (len $newest) 10 }}{{ $newest = slice $newest 0 10 }}{{ end }}
+      {{ if eq $newest $today }}
+        {{ $done = sub $n 1 }}
+        {{ $newest = "" }}
+        {{ if gt $done 0 }}
+          {{ $newest = (index $series (sub $done 1)).String "date" }}
+          {{ if ge (len $newest) 10 }}{{ $newest = slice $newest 0 10 }}{{ end }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if and (eq $n 0) (ne $error "") }}
+      <div class="color-negative">{{ $error }}</div>
+    {{ else if lt $done 5 }}
       <div class="color-subdue">Not enough data for this asset yet</div>
     {{ else }}
-      {{ $done := sub $n 1 }}
       {{ $start := 0 }}
       {{ if gt $done 14 }}{{ $start = sub $done 14 }}{{ end }}
       {{ $max := 1 }}
       {{ $sum := 0 }}
       {{ $count := 0 }}
-      {{ $yesterday := 0 }}
+      {{ $latest := 0 }}
       {{ range $i, $p := $series }}
         {{ if lt $i $done }}
           {{ $v := $p.Int "value" }}
@@ -40,7 +60,7 @@ The data is daily, so there is no point in refreshing more than a few times a da
               {{ $sum = add $sum $v }}
               {{ $count = add $count 1 }}
             {{ else }}
-              {{ $yesterday = $v }}
+              {{ $latest = $v }}
             {{ end }}
           {{ end }}
         {{ end }}
@@ -49,15 +69,15 @@ The data is daily, so there is no point in refreshing more than a few times a da
       <div class="flex justify-between items-center">
         <div>
           <div class="size-h3 color-highlight">{{ .JSON.String "data.asset.name" }}</div>
-          <div class="size-h6">YESTERDAY</div>
+          <div class="size-h6">{{ if eq $newest $yesterdayDate }}YESTERDAY{{ else }}{{ $newest }}{{ end }}</div>
         </div>
         <div class="text-center">
-          <div class="size-h3 color-highlight">{{ $yesterday | formatNumber }}</div>
+          <div class="size-h3 color-highlight">{{ $latest | formatNumber }}</div>
           <div class="size-h6">MENTIONS</div>
         </div>
         <div class="text-center">
           {{ if gt $average 0.0 }}
-            {{ $ratio := div (toFloat $yesterday) $average }}
+            {{ $ratio := div (toFloat $latest) $average }}
             <div class="size-h3 {{ if ge $ratio 2.0 }}color-primary{{ else }}color-highlight{{ end }}">{{ printf "%.1f" $ratio }}x</div>
           {{ else }}
             <div class="size-h3 color-subdue">-</div>
@@ -65,9 +85,12 @@ The data is daily, so there is no point in refreshing more than a few times a da
           <div class="size-h6">VS USUAL</div>
         </div>
         <div class="text-center">
-          {{ $points := (.Subrequest "mood").JSON.Array "data.series" }}
-          {{ if $points }}
-            <div class="size-h3 color-highlight">{{ (index $points (sub (len $points) 1)).Int "value" }}</div>
+          {{ $mood := -1 }}
+          {{ range (.Subrequest "mood").JSON.Array "data.series" }}
+            {{ if ne (.String "value") "" }}{{ $mood = .Int "value" }}{{ end }}
+          {{ end }}
+          {{ if ge $mood 0 }}
+            <div class="size-h3 color-highlight">{{ $mood }}</div>
           {{ else }}
             <div class="size-h3 color-subdue">-</div>
           {{ end }}
@@ -81,7 +104,7 @@ The data is daily, so there is no point in refreshing more than a few times a da
           {{ end }}
         {{ end }}
       </div>
-      <div class="size-h6 margin-top-10">Daily mentions, last two weeks. Mood is yesterday's AssetFeed index.</div>
+      <div class="size-h6 margin-top-10">Daily mentions, last two weeks. Mood is the latest AssetFeed index.</div>
     {{ end }}
 ```
 
