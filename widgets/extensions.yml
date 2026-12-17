@@ -77,3 +77,8 @@
   url: https://github.com/darkbringer1/glance-berlin-transit
   description: Departure status and disruption notices for Berlin U-Bahn and S-Bahn lines from the public BVG API, with English, German and Turkish labels.
   author: darkbringer1
+
+- title: Glance Servarr Extensions
+  url: https://github.com/DayReveille/glance-servarr-extensions
+  description: Lightweight, self-hosted Glance dashboard extensions for Servarr applications such as Sonarr, Radarr and Gluetun. Includes Gluetun widget providing gluetun status, control button (Start/Stop Gluetun) & Country Selection and Mediarr widget showing upcoming releases for Sonarr and Radarr.
+  author: DayReveille
