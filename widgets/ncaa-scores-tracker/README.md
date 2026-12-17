@@ -19,6 +19,9 @@ Copy the configuration below into a Glance page's `columns` list. It uses ESPN's
   url: "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard"
 
   template: |
+    {{ if ne .Response.StatusCode 200 }}
+      <div>Scoreboard unavailable.</div>
+    {{ else }}
     {{ $events := .JSON.Array "events" }}
     {{ if eq (len $events) 0 }}
       <div>No games scheduled today.</div>
@@ -30,21 +33,21 @@ Copy the configuration below into a Glance page's `columns` list. It uses ESPN's
           {{ $count := 0 }}
           {{ range $i, $g := $events }}
             {{ $phase := $g.String "competitions.0.status.type.state" }}
-            {{ if and (lt $count 6) (eq $phase "in") }}
+            {{ if and (lt $count 6) (ge (len ($g.Array "competitions.0.competitors")) 2) (eq $phase "in") }}
               {{ template "ncaabb-game" $g }}
               {{ $count = add $count 1 }}
             {{ end }}
           {{ end }}
           {{ range $i, $g := $events }}
             {{ $phase := $g.String "competitions.0.status.type.state" }}
-            {{ if and (lt $count 6) (eq $phase "pre") }}
+            {{ if and (lt $count 6) (ge (len ($g.Array "competitions.0.competitors")) 2) (eq $phase "pre") }}
               {{ template "ncaabb-game" $g }}
               {{ $count = add $count 1 }}
             {{ end }}
           {{ end }}
           {{ range $i, $g := $events }}
             {{ $phase := $g.String "competitions.0.status.type.state" }}
-            {{ if and (lt $count 6) (and (ne $phase "in") (ne $phase "pre")) }}
+            {{ if and (lt $count 6) (ge (len ($g.Array "competitions.0.competitors")) 2) (and (ne $phase "in") (ne $phase "pre")) }}
               {{ template "ncaabb-game" $g }}
               {{ $count = add $count 1 }}
             {{ end }}
@@ -84,8 +87,10 @@ Copy the configuration below into a Glance page's `columns` list. It uses ESPN's
         </style>
       </div>
     {{ end }}
+    {{ end }}
 
     {{ define "ncaabb-game" }}
+      {{ if ge (len (.Array "competitions.0.competitors")) 2 }}
       {{ $state := .String "competitions.0.status.type.name" }}
       {{ $home := index (.Array "competitions.0.competitors") 0 }}
       {{ $away := index (.Array "competitions.0.competitors") 1 }}
@@ -162,5 +167,6 @@ Copy the configuration below into a Glance page's `columns` list. It uses ESPN's
           </div>
         </div>
       </li>
+      {{ end }}
     {{ end }}
 ```
