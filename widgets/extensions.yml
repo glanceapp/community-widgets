@@ -77,3 +77,8 @@
   url: https://github.com/darkbringer1/glance-berlin-transit
   description: Departure status and disruption notices for Berlin U-Bahn and S-Bahn lines from the public BVG API, with English, German and Turkish labels.
   author: darkbringer1
+
+- title: OPC Office View
+  url: https://github.com/theBigGavin/opc-office-view
+  description: A floating office board panel that shows which of your AI agents is working, idle or blocked right now, rendered from a plain JSON board spec. Free beta; hosted version in preparation.
+  author: theBigGavin
