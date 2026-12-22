@@ -15,32 +15,50 @@ Set `BATTLE_TRAINING_BOT` to the bot name (the part after `/bots/` in its page U
   cache: 5m
   url: https://api.battle.training/api/bots/${BATTLE_TRAINING_BOT}
   options:
-    recent: 5        # finished public-ladder sets to list, 0 hides the list
+    # theater: sub   # override the bot's default: armor, sub, air or space
+    recent: 5        # finished sets on this ladder to list, 0 hides the list
     show-time: true  # show how long ago each set finished
   template: |
     {{ $recent := .Options.IntOr "recent" 5 }}
     {{ $showTime := .Options.BoolOr "show-time" true }}
+    {{ $theater := .Options.StringOr "theater" (or (.JSON.String "theater") "armor") }}
     {{ if eq .Response.StatusCode 404 }}
       <p class="color-negative">Bot "${BATTLE_TRAINING_BOT}" not found on battle.training.</p>
     {{ else if ne .Response.StatusCode 200 }}
       <p class="color-negative">battle.training returned HTTP {{ .Response.StatusCode }}.</p>
+    {{ else if not (or (eq $theater "armor") (eq $theater "sub") (eq $theater "air") (eq $theater "space")) }}
+      <p class="color-negative">Choose armor, sub, air or space for the theater.</p>
     {{ else }}
       {{ $bot := .JSON.String "name" }}
-      {{ $armor := .JSON.Get "theaters.armor" }}
+      {{ $stats := .JSON.Get (printf "theaters.%s" $theater) }}
+      {{ $ladder := $stats.String "ladder" }}
+      {{/* House bots can have matches without a standings entry. */}}
+      {{ if not $ladder }}
+        {{ if eq $theater "armor" }}
+          {{ $ladder = "public" }}
+        {{ else if eq $theater "sub" }}
+          {{ $ladder = "silent-service" }}
+        {{ else }}
+          {{ $ladder = $theater }}
+        {{ end }}
+      {{ end }}
       {{ $sets := .JSON.Array "matches" }}
 
+      {{ if ne $theater "armor" }}
+        <a class="color-subdue size-h6" href="https://battle.training/ladders/{{ $ladder }}">{{ or ($stats.String "name") $ladder }}</a>
+      {{ end }}
       <div class="flex justify-between items-center">
         <a class="color-highlight size-h3" href="https://battle.training/bots/{{ $bot }}">{{ $bot }}</a>
-        {{ if $armor.Exists "rank" }}
-          <span class="color-primary">#{{ $armor.Int "rank" }} <span class="color-subdue">/ {{ $armor.Int "of" }}</span></span>
+        {{ if $stats.Exists "rank" }}
+          <span class="color-primary">#{{ $stats.Int "rank" }} <span class="color-subdue">/ {{ $stats.Int "of" }}</span></span>
         {{ else }}
           <span class="color-subdue">unranked</span>
         {{ end }}
       </div>
-      {{ if $armor.Exists "rating" }}
+      {{ if $stats.Exists "rating" }}
         <div class="flex justify-between size-h5">
-          <span>Rating {{ $armor.Int "rating" }} <span class="color-subdue">&plusmn;{{ $armor.Int "rd" }}</span></span>
-          <span class="color-subdue">{{ $armor.Int "wins" }}W {{ $armor.Int "draws" }}D {{ $armor.Int "losses" }}L</span>
+          <span>Rating {{ $stats.Int "rating" }} <span class="color-subdue">&plusmn;{{ $stats.Int "rd" }}</span></span>
+          <span class="color-subdue">{{ $stats.Int "wins" }}W {{ $stats.Int "draws" }}D {{ $stats.Int "losses" }}L</span>
         </div>
       {{ end }}
 
@@ -50,7 +68,7 @@ Set `BATTLE_TRAINING_BOT` to the bot name (the part after `/bots/` in its page U
       {{ $newest := 0 }}
       {{ $oldest := 0 }}
       {{ range $sets }}
-        {{ if and (lt $n 10) (eq (.String "status") "done") (eq (.String "ladder") "public") (.Exists "winner") }}
+        {{ if and (lt $n 10) (eq (.String "status") "done") (eq (.String "ladder") $ladder) (.Exists "winner") }}
           {{ $isA := eq (.String "a.bot") $bot }}
           {{ $key := "b" }}{{ if $isA }}{{ $key = "a" }}{{ end }}
           {{ $side := 1 }}{{ if $isA }}{{ $side = 0 }}{{ end }}
@@ -79,7 +97,7 @@ Set `BATTLE_TRAINING_BOT` to the bot name (the part after `/bots/` in its page U
         {{ $shown := 0 }}
         <ul class="list list-gap-8 list-with-separator margin-top-10">
           {{ range $sets }}
-            {{ if and (lt $shown $recent) (eq (.String "status") "done") (eq (.String "ladder") "public") }}
+            {{ if and (lt $shown $recent) (eq (.String "status") "done") (eq (.String "ladder") $ladder) }}
               {{ $shown = add $shown 1 }}
               {{ $isA := eq (.String "a.bot") $bot }}
               {{ $opp := .String "b.bot" }}{{ if eq $isA false }}{{ $opp = .String "a.bot" }}{{ end }}
@@ -92,7 +110,7 @@ Set `BATTLE_TRAINING_BOT` to the bot name (the part after `/bots/` in its page U
               {{ $scoreB := findSubmatch "^set [0-9]+-([0-9]+)" (.String "reason") }}
               {{ $mine := $scoreA }}{{ $theirs := $scoreB }}
               {{ if eq $isA false }}{{ $mine = $scoreB }}{{ $theirs = $scoreA }}{{ end }}
-              <li class="flex justify-between items-center">
+              <li class="flex justify-between items-center" style="flex-wrap: wrap; column-gap: 1rem;">
                 <span>
                   {{ if eq (.Exists "winner") false }}<span class="color-subdue">&ndash;</span>
                   {{ else if eq (.String "winner") "" }}<span class="color-subdue">D</span>
@@ -110,7 +128,9 @@ Set `BATTLE_TRAINING_BOT` to the bot name (the part after `/bots/` in its page U
             {{ end }}
           {{ end }}
         </ul>
-        {{ if eq $shown 0 }}<p class="size-h6 color-subdue margin-top-10">No finished ladder sets yet.</p>{{ end }}
+        {{ if eq $shown 0 }}
+          <p class="size-h6 color-subdue margin-top-10">No finished sets on this ladder in the recent feed.</p>
+        {{ end }}
       {{ end }}
 
       {{ $ver := "" }}
@@ -133,7 +153,14 @@ Set `BATTLE_TRAINING_BOT` to the bot name (the part after `/bots/` in its page U
 
 | Option | Default | Description |
 | --- | --- | --- |
-| `recent` | `5` | Number of finished public-ladder sets to list. `0` hides the list. |
+| `theater` | Bot's primary theater | Set to `armor`, `sub` (Silent Service), `air` or `space` to follow one ladder for a multi-theater bot. |
+| `recent` | `5` | Number of finished sets to list on the selected ladder. `0` hides the list. |
 | `show-time` | `true` | Show how long ago each set finished. |
 
-The "Last N" line shows the results of up to the last 10 sets, oldest on the left, and the rating change over those sets. The score next to each opponent is from this bot's side. If the bot is not on the Armor ladder (for example a house bot), the rank and rating are replaced by "unranked". An unknown bot name shows a short message instead of an error.
+The widget uses the same ladder for standings, recent form and replay links. It defaults to Armor when the API omits the bot's primary theater. A bot without standings (such as a house bot) shows as "unranked" and can still have recent sets.
+
+For example, set `theater: sub`, `recent: 3` and `show-time: false` to follow Silent Service in a narrow column.
+
+![Silent Service standings and three recent sets](silent-service.png)
+
+The "Last N" line shows up to 10 finished sets from the bot's recent feed, oldest on the left, and the rating change over those sets. The feed is shared across ladders, so fewer sets may be available for a particular theater. The score next to each opponent is from this bot's side. An unknown bot name shows a short message instead of an error.
