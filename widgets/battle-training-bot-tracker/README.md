@@ -159,6 +159,8 @@ Set `BATTLE_TRAINING_BOT` to the bot name (the part after `/bots/` in its page U
 
 The widget uses the same ladder for standings, recent form and replay links. It defaults to Armor when the API omits the bot's primary theater. A bot without standings (such as a house bot) shows as "unranked" and can still have recent sets.
 
+When comparing the tracker with the Armor standings widget, select `theater: armor` and compare the same bot's rank and win/draw/loss record. The standings show ladder points. The tracker shows the bot's rating and its uncertainty (±), so the two numbers can differ even when both widgets are up to date.
+
 For example, set `theater: sub`, `recent: 3` and `show-time: false` to follow Silent Service in a narrow column.
 
 ![Silent Service standings and three recent sets](silent-service.png)
