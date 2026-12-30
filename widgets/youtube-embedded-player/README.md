@@ -21,7 +21,7 @@ This only supports 1 channel unless you use `By playlist` or `By search result` 
   cache: 30m
   template: |
     {{ $arrayList := .JSON.Array "items" }}
-    {{ $closeOutsideIframe := false }} {{/* Closes the popup anywhere around the iframe */}}
+    {{ $closeOutsideIframe := true }} {{/* Closes the popup anywhere around the iframe */}}
     {{ $popupWidth := "85%" }}
     {{ $popupHeight := "85%" }}
     {{ $author := .JSON.String "title" | trimSuffix " - YouTube" }}
@@ -149,7 +149,7 @@ If you're using [FreshRSS](https://github.com/FreshRSS/FreshRSS) as a backend th
   cache: 30m
   template: |
     {{ $arrayList := .JSON.Array "items" }}
-    {{ $closeOutsideIframe := false }} {{/* Closes the popup anywhere around the iframe */}}
+    {{ $closeOutsideIframe := true }} {{/* Closes the popup anywhere around the iframe */}}
     {{ $popupWidth := "85%" }}
     {{ $popupHeight := "85%" }}
     <div class="cards-grid collapsible-container" data-collapse-after-rows="3">
