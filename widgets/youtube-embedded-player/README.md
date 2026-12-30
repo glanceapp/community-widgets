@@ -54,12 +54,12 @@ This only supports 1 channel unless you use `By playlist` or `By search result` 
             if (!popupEmbedExistingDiv) {
               const dimBackground = document.createElement('div');
               dimBackground.className = dimBgClass;
-              dimBackground.style = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--color-widget-background-highlight); opacity: 0.7;';
+              dimBackground.style = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--color-widget-background-highlight); opacity: 0.7; z-index: 1000;';
               document.body.appendChild(dimBackground);
               
               const popupEmbedDiv = document.createElement('div');
               popupEmbedDiv.className = embedClass;
-              popupEmbedDiv.style = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: {{ $popupWidth }}; height: {{ $popupHeight }}; z-index: 11;';
+              popupEmbedDiv.style = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: {{ $popupWidth }}; height: {{ $popupHeight }}; z-index: 1001;';
 
               const popupIframe = document.createElement('iframe');
               popupIframe.className = classPrefix + 'iframe';
@@ -75,7 +75,7 @@ This only supports 1 channel unless you use `By playlist` or `By search result` 
               const closeBtn = document.createElement('span');
               closeBtn.className = closeBtnClass;
               closeBtn.innerHTML = '&times';
-              closeBtn.style = 'cursor: pointer; font-size: 3rem; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; position: absolute; top: 3rem; right: 3rem;';
+              closeBtn.style = 'cursor: pointer; font-size: 3rem; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; position: fixed; top: 1.5rem; right: 1.5rem; z-index: 1002;';
               document.body.appendChild(closeBtn);
               document.body.style.overflowY = 'hidden';
               
@@ -83,15 +83,18 @@ This only supports 1 channel unless you use `By playlist` or `By search result` 
                 popupEmbedDiv.remove();
                 dimBackground.remove();
                 closeBtn.remove();
-                document.body.style.overflowY = 'scroll';
+                document.removeEventListener('keydown', onKey);
+                document.body.style.overflowY = '';
               }
+              const onKey = (e) => { if (e.key === 'Escape') closePopup(); };
+              document.addEventListener('keydown', onKey);
 
               {{ if $closeOutsideIframe }} dimBackground.onclick = closePopup; {{ end }}
               closeBtn.onclick = closePopup;
             } else {
               document.querySelector('.' + dimBgClass).remove();
               document.querySelector('.' + closeBtnClass).remove();
-              document.body.style.overflowY = 'scroll';
+              document.body.style.overflowY = '';
               popupEmbedExistingDiv.remove();
             }
           " style="cursor: pointer;">
