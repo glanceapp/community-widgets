@@ -1,14 +1,16 @@
 # Alertmanager Status
 
-Answers "is anything wrong?" in one line, then lists the reasons: services that are down, services that stopped reporting, and firing [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) alerts, critical ones first. Service state comes from [Prometheus](https://prometheus.io).
+Shows at a glance whether anything is wrong, then lists the reasons: services that are down, services that stopped reporting, and firing [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) alerts, critical ones first. Service state comes from [Prometheus](https://prometheus.io).
 
-It only says "All systems operational" when both answered, every service is up and no alert is firing. Missing data is never shown as healthy.
+The strip has one segment per service. It only says "All operational" when both answered, every service is up and no alert is firing. Missing data is never shown as healthy.
 
 ![](preview.png)
 
 With nothing wrong:
 
 ![](preview-ok.png)
+
+The colours come from your theme. The previews use a green `positive-color`; without one, Glance shows "up" in the primary colour.
 
 ```yaml
 - type: custom-api
@@ -30,70 +32,104 @@ With nothing wrong:
           - alertname!="Watchdog"
   options:
     name-label: job
-    collapse-after: 5
+    collapse-after: 6
   template: |
     {{ $label := printf "metric.%s" (.Options.StringOr "name-label" "job") }}
+    {{ $collapse := .Options.IntOr "collapse-after" 6 }}
     {{ $alerts := .Subrequest "alerts" }}
-    {{ $services := .JSON.Array "data.result" }}
-    {{ $known := and (eq .Response.StatusCode 200) (eq $alerts.Response.StatusCode 200) $alerts.JSON.IsArray (gt (len $services) 0) }}
+    {{ $services := .JSON.Array "data.result" | sortByString $label "asc" }}
+    {{ $total := len $services }}
+    {{ $known := and (eq .Response.StatusCode 200) (eq $alerts.Response.StatusCode 200) $alerts.JSON.IsArray (gt $total 0) }}
 
-    {{ $down := 0 }}{{ $silent := 0 }}
+    {{ $up := 0 }}{{ $down := 0 }}
     {{ range $services }}
-      {{ if eq (.String "value.1") "0" }}{{ $down = add $down 1 }}{{ else if ne (.String "value.1") "1" }}{{ $silent = add $silent 1 }}{{ end }}
+      {{ if eq (.String "value.1") "1" }}{{ $up = add $up 1 }}{{ else if eq (.String "value.1") "0" }}{{ $down = add $down 1 }}{{ end }}
     {{ end }}
-    {{ $critical := 0 }}{{ $warnings := 0 }}
+    {{ $silent := sub $total (add $up $down) }}
+    {{ $critical := 0 }}{{ $firing := 0 }}
     {{ if $alerts.JSON.IsArray }}{{ range $alerts.JSON.Array "" }}
-      {{ if eq (.String "labels.severity") "critical" }}{{ $critical = add $critical 1 }}{{ else }}{{ $warnings = add $warnings 1 }}{{ end }}
+      {{ $firing = add $firing 1 }}{{ if eq (.String "labels.severity") "critical" }}{{ $critical = add $critical 1 }}{{ end }}
     {{ end }}{{ end }}
 
-    {{ if gt $down 0 }}
-      <p class="size-h3 color-negative">{{ $down }} {{ if eq $down 1 }}service{{ else }}services{{ end }} down</p>
-    {{ else if gt $critical 0 }}
-      <p class="size-h3 color-negative">{{ $critical }} critical {{ if eq $critical 1 }}alert{{ else }}alerts{{ end }}</p>
-    {{ else if not $known }}
-      <p class="size-h3 color-primary">Status unknown</p>
-    {{ else if gt $silent 0 }}
-      <p class="size-h3 color-primary">{{ $silent }} {{ if eq $silent 1 }}service{{ else }}services{{ end }} not reporting</p>
-    {{ else if gt $warnings 0 }}
-      <p class="size-h3 color-primary">{{ $warnings }} {{ if eq $warnings 1 }}alert{{ else }}alerts{{ end }} firing</p>
-    {{ else }}
-      <p class="size-h3 color-positive">All systems operational</p>
+    <style>
+      .strip-alertmanager-status { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 1rem; }
+      .strip-alertmanager-status > * { flex: 1 1 4px; height: 8px; border-radius: 2px; }
+      .services-alertmanager-status { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr)); gap: 0.8rem 3rem; margin-top: 1.4rem; }
+      .dot-alertmanager-status { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+      .up-alertmanager-status { background: var(--color-positive); }
+      .down-alertmanager-status { background: var(--color-negative); }
+      .silent-alertmanager-status { box-shadow: inset 0 0 0 1.5px var(--color-primary); }
+      .alerts-alertmanager-status { margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--color-separator); }
+      .icon-alertmanager-status { width: 1.6rem; height: 1.6rem; flex-shrink: 0; margin-top: 0.2rem; }
+    </style>
+
+    <div class="flex justify-between items-center gap-10">
+      <p class="size-h3 {{ if or $down $critical }}color-negative{{ else if or (not $known) $silent $firing }}color-primary{{ else }}color-highlight{{ end }}">
+        {{ if $down }}{{ $down }} {{ if eq $down 1 }}service{{ else }}services{{ end }} down
+        {{ else if $critical }}{{ $critical }} critical {{ if eq $critical 1 }}alert{{ else }}alerts{{ end }}
+        {{ else if not $known }}Status unknown
+        {{ else if $silent }}{{ $silent }} not reporting
+        {{ else if $firing }}{{ $firing }} {{ if eq $firing 1 }}alert{{ else }}alerts{{ end }} firing
+        {{ else }}All operational{{ end }}
+      </p>
+      {{ if $total }}<span class="shrink-0">{{ $up }}/{{ $total }} up</span>{{ end }}
+    </div>
+
+    {{ if $total }}
+    <div class="strip-alertmanager-status" aria-hidden="true">
+      {{ range $services }}<span class="{{ if eq (.String "value.1") "1" }}up{{ else if eq (.String "value.1") "0" }}down{{ else }}silent{{ end }}-alertmanager-status" title="{{ .String $label }}"></span>{{ end }}
+    </div>
     {{ end }}
 
     {{ if not $known }}
-      <p>
+      <p class="margin-top-10">
         {{ if ne .Response.StatusCode 200 }}Prometheus returned HTTP {{ .Response.StatusCode }}
         {{ else if ne $alerts.Response.StatusCode 200 }}Alertmanager returned HTTP {{ $alerts.Response.StatusCode }}
         {{ else if not $alerts.JSON.IsArray }}Alertmanager did not return a list of alerts
         {{ else }}The Prometheus query returned no services{{ end }}
       </p>
-    {{ else if not (or $down $silent $critical $warnings) }}
-      <p>{{ len $services }} {{ if eq (len $services) 1 }}service{{ else }}services{{ end }} up</p>
     {{ end }}
 
-    {{ if or $down $silent $critical $warnings }}
-    <ul class="list list-gap-10 margin-top-10 collapsible-container" data-collapse-after="{{ .Options.IntOr "collapse-after" 5 }}">
+    {{/* Every service when all is well, only the ones that need attention otherwise */}}
+    {{ $all := not (or $down $silent $firing) }}
+    {{ if and $total (or $all $down $silent) }}
+    <ul class="list services-alertmanager-status collapsible-container" data-collapse-after="{{ $collapse }}">
       {{ range $services }}{{ if eq (.String "value.1") "0" }}
-        <li class="flex justify-between gap-10"><span class="color-highlight text-truncate">{{ .String $label }}</span><span class="color-negative shrink-0">Down</span></li>
+        <li class="flex items-center gap-10"><span class="color-highlight text-truncate grow">{{ .String $label }}</span><span class="size-h5 color-negative">Down</span><span class="dot-alertmanager-status down-alertmanager-status"></span></li>
       {{ end }}{{ end }}
       {{ range $services }}{{ if and (ne (.String "value.1") "0") (ne (.String "value.1") "1") }}
-        <li class="flex justify-between gap-10"><span class="color-highlight text-truncate">{{ .String $label }}</span><span class="color-primary shrink-0">No data</span></li>
+        <li class="flex items-center gap-10"><span class="color-highlight text-truncate grow">{{ .String $label }}</span><span class="size-h5 color-primary">No data</span><span class="dot-alertmanager-status silent-alertmanager-status"></span></li>
       {{ end }}{{ end }}
-      {{ if $alerts.JSON.IsArray }}
+      {{ range $services }}{{ if and $all (eq (.String "value.1") "1") }}
+        <li class="flex items-center gap-10"><span class="color-highlight text-truncate grow">{{ .String $label }}</span><span class="size-h5">Up</span><span class="dot-alertmanager-status up-alertmanager-status"></span></li>
+      {{ end }}{{ end }}
+    </ul>
+    {{ end }}
+
+    {{ if $firing }}
+    <div class="alerts-alertmanager-status">
+      <div class="flex justify-between size-h6 uppercase"><span>Firing alerts</span><span>{{ $firing }}</span></div>
+      <ul class="list list-gap-14 margin-top-10 collapsible-container" data-collapse-after="{{ $collapse }}">
       {{ range $alerts.JSON.Array "" }}{{ if eq (.String "labels.severity") "critical" }}
-        <li>
-          <div class="flex justify-between gap-10"><span class="color-highlight text-truncate">{{ .String "labels.alertname" }}</span><span class="color-negative shrink-0" {{ .String "startsAt" | parseRelativeTime "rfc3339" }}></span></div>
-          {{ with .String "annotations.summary" }}<div class="size-h5">{{ . }}</div>{{ end }}
+        <li class="flex gap-10">
+          <svg class="icon-alertmanager-status color-negative" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5m0 3h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          <div class="grow min-width-0">
+            <div class="flex justify-between gap-10"><span class="color-highlight text-truncate">{{ .String "labels.alertname" }}</span><span class="shrink-0" {{ .String "startsAt" | parseRelativeTime "rfc3339" }}></span></div>
+            <div class="size-h5">{{ with .String "labels.severity" }}<span class="color-negative">{{ . }}</span>{{ end }} {{ .String "annotations.summary" }}</div>
+          </div>
         </li>
       {{ end }}{{ end }}
       {{ range $alerts.JSON.Array "" }}{{ if ne (.String "labels.severity") "critical" }}
-        <li>
-          <div class="flex justify-between gap-10"><span class="color-highlight text-truncate">{{ .String "labels.alertname" }}</span><span class="color-primary shrink-0" {{ .String "startsAt" | parseRelativeTime "rfc3339" }}></span></div>
-          {{ with .String "annotations.summary" }}<div class="size-h5">{{ . }}</div>{{ end }}
+        <li class="flex gap-10">
+          <svg class="icon-alertmanager-status color-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9v4m0 3h.01M10.3 4 2.7 17.2A2 2 0 0 0 4.4 20h15.2a2 2 0 0 0 1.7-2.8L13.7 4a2 2 0 0 0-3.4 0Z"/></svg>
+          <div class="grow min-width-0">
+            <div class="flex justify-between gap-10"><span class="color-highlight text-truncate">{{ .String "labels.alertname" }}</span><span class="shrink-0" {{ .String "startsAt" | parseRelativeTime "rfc3339" }}></span></div>
+            <div class="size-h5">{{ with .String "labels.severity" }}<span class="color-primary">{{ . }}</span>{{ end }} {{ .String "annotations.summary" }}</div>
+          </div>
         </li>
       {{ end }}{{ end }}
-      {{ end }}
-    </ul>
+      </ul>
+    </div>
     {{ end }}
 ```
 
@@ -107,7 +143,7 @@ If either needs a login, add `headers` or `basic-auth` next to its `url`.
 ## Options
 
 - `name-label` - the Prometheus label to show as the service name. Default `job`; keep it in sync with the query
-- `collapse-after` - how many rows to show before "show more". Default `5`
+- `collapse-after` - how many services, and how many alerts, to show before "show more". Default `6`
 
 ## Customizing
 
