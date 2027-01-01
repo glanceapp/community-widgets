@@ -7,8 +7,8 @@ Shows the balance, receivable amount, block count and last activity of [Nano (XN
   title: Nano wallets
   cache: 5m
   options:
-    # Any Nano node RPC that answers `account_info`. SomeNano's public proxy needs no key.
-    rpc: https://node.somenano.com/proxy
+    # Any Nano node RPC that answers `account_info`. Rainstorm City's public node needs no key.
+    rpc: https://rainstorm.city/api
     # Optional: a CoinGecko currency code to show each balance's value, or "" to hide it.
     currency: usd
     wallets:
@@ -17,7 +17,7 @@ Shows the balance, receivable amount, block count and last activity of [Nano (XN
       - label: Burn address
         address: nano_1111111111111111111111111111111111111111111111111111hifc8npp
   template: |
-    {{ $rpc := .Options.StringOr "rpc" "https://node.somenano.com/proxy" }}
+    {{ $rpc := .Options.StringOr "rpc" "https://rainstorm.city/api" }}
     {{ $currency := .Options.StringOr "currency" "usd" }}
     {{ $price := 0.0 }}
     {{ if ne $currency "" }}
@@ -63,7 +63,7 @@ Shows the balance, receivable amount, block count and last activity of [Nano (XN
 - `wallets`: a list of accounts, each with:
   - `address`: a Nano address (`nano_...`)
   - `label`: optional, shown instead of "Nano"
-- `rpc`: optional, the node RPC to ask. Defaults to SomeNano's public proxy `https://node.somenano.com/proxy`, which needs no key and allows 5,000 requests per window. You can point it at your own node, e.g. `http://${NANO_NODE_URL}`, or another public RPC such as `https://rainstorm.city/api`.
+- `rpc`: optional, the node RPC to ask. Defaults to Rainstorm City's public node `https://rainstorm.city/api`, which needs no key and allows 5,000 requests per window. You can point it at your own node, e.g. `http://${NANO_NODE_URL}`, or another public RPC such as `https://nanoslo.0x.no/proxy`.
 - `currency`: optional, a CoinGecko currency code (`usd`, `eur`, `btc`...) used to show the value of each balance. Set it to `""` to hide the value and skip the price request.
 
 ## Notes
