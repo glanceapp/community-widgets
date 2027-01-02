@@ -59,7 +59,7 @@ News for the tickers you follow, from the [AlphAI](https://alphai.io/?utm_source
 
 | Parameter | Description | In the example |
 | --- | --- | --- |
-| `tickers` | Comma-separated symbols, up to 100. US stocks as `NVDA`, crypto as `BTC-USD`. A company with a US listing goes by its US ticker (`SAP`, not `SAP.DE`); other markets use a Yahoo suffix such as `0700.HK` | seven US stocks |
+| `tickers` | Comma-separated symbols, up to 100. US stocks as `NVDA`, crypto as `BTC-USD`. A company with a US listing goes by its US ticker, such as `SAP`. `SAP.DE` and `ASML.AS` can also return the news tagged `SAP` and `ASML`. Other markets use a Yahoo suffix such as `0700.HK` | seven US stocks |
 | `hours` | Look-back window, from 1 to 168 | `24` |
 | `limit` | Maximum number of stories, from 1 to 20 (20 if omitted) | `10` |
 
